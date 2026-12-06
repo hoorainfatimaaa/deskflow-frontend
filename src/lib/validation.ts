@@ -19,3 +19,8 @@ export const registerSchema = z
     path: ['confirmPassword'],
     message: 'Passwords do not match',
   });
+  export const createTicketSchema = z.object({
+  title: z.string().trim().min(3, 'Title must be at least 3 characters').max(150, 'Title is too long'),
+  description: z.string().trim().min(1, 'Description is required').max(5000, 'Description is too long'),
+  priority: z.enum(['low', 'medium', 'high'], { message: 'Choose a priority' }),
+});
