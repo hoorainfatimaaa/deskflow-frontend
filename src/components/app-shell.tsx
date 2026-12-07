@@ -4,6 +4,7 @@ import type { SessionUser } from '@/lib/types';
 import { NavLinks } from './nav-links';
 import { ThemeToggle } from './theme-toggle';
 import { LogoutButton } from './logout-button';
+import { LiveIndicator } from './live/live-indicator';
 
 export function AppShell({ user, children }: { user: SessionUser; children: ReactNode }) {
   // Menu items are decided on the server from the verified role
@@ -36,6 +37,7 @@ export function AppShell({ user, children }: { user: SessionUser; children: Reac
                 {user.role}
               </span>
             </span>
+            <LiveIndicator />
             <ThemeToggle />
             <LogoutButton />
           </div>
