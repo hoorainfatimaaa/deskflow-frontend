@@ -10,3 +10,7 @@ export const STATUS_LABELS = {
 } as const;
 
 export const PRIORITY_LABELS = { low: 'Low', medium: 'Medium', high: 'High' } as const;
+const dateTimeFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' });
+
+// Always UTC, so the server and the browser print the same text (no hydration mismatch)
+export const formatDateTime = (iso: string) => `${dateTimeFormat.format(new Date(iso))} UTC`;

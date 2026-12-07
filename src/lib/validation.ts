@@ -24,3 +24,6 @@ export const registerSchema = z
   description: z.string().trim().min(1, 'Description is required').max(5000, 'Description is too long'),
   priority: z.enum(['low', 'medium', 'high'], { message: 'Choose a priority' }),
 });
+export const commentSchema = z.object({
+  body: z.string().trim().min(1, 'Write a comment first').max(2000, 'Comment is too long (2000 characters maximum)'),
+});

@@ -58,3 +58,19 @@ export interface Stats {
   closed: number;
   total: number;
 }
+export interface Comment {
+  id: string;
+  ticketId: string;
+  authorId: UserRef;
+  body: string;
+  createdAt: string;
+}
+
+export interface ManagedUser {
+  id: string;
+  name: string;
+  email: string;
+  role: Role;
+  isActive: boolean;
+  createdAt: string;
+}
